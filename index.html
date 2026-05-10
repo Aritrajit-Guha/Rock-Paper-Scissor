@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,7 @@ rel="stylesheet" href="./assets/css/sstyle.css" />
 </head>
 
 <body>
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme"><span id="theme-icon"></span></button>
   <h1 class="heading">Rock ~ Paper ~ Scissor</h1>
   <div class="choices">
     <div class="choice" id="rock"> 
@@ -34,7 +35,9 @@ rel="stylesheet" href="./assets/css/sstyle.css" />
   <div class="msg-container">
     <p id="msg">Play your move</p>
   </div>            
-    
+    <div class="tap-counter-container">
+        <button id="tap-counter-btn">Tap Count: <span id="tap-count">0</span></button>
+    </div>
 </body>
 <script src="./assets/js/practice.js">
 </script>

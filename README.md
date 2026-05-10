@@ -62,3 +62,8 @@ Add a countdown before each round
 Aritrajit Guha
 
 
+🙏 Thank You
+
+Thank you for checking out this project!
+
+

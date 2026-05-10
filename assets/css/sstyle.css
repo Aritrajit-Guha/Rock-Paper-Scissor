@@ -1,14 +1,56 @@
 *{
     margin: 0;
     padding: 0;
-    text-align: center;
+    text-align: center; /* Keep this as it was in original CSS, even if broad */
 }
+
+/* Define CSS variables for themes */
+:root {
+    --bg-color: #e0f2f7; /* Light blue/green for UI elements to fit tropical theme */
+    --text-color: #004d40; /* Dark teal for text on light elements, ensuring contrast */
+    --heading-bg: darkmagenta;
+    --heading-color: aliceblue;
+    --border-color: black;
+    --msg-bg: #081b31;
+    --msg-color: #fff;
+    --button-bg: #081b31;
+    --button-color: #fff; /* Keep this as it was in original CSS */
+    --button-border: black;
+    --page-bg-image: linear-gradient(to bottom, #87ceeb 0%, #afeeee 40%, #f5deb3 100%); /* Tropical gradient: sky, shallow water, sand */
+    --page-bg-color-fallback: #87ceeb; /* Main color from gradient as a solid fallback */
+}
+
+html[data-theme="dark"] {
+    --bg-color: #1a4a40; /* Darker teal for UI elements in dark theme */
+    --text-color: #e0f2f7; /* Light blue for text on dark elements, ensuring contrast */
+    --heading-bg: #333;
+    --heading-color: #e0e0e0;
+    --border-color: #777;
+    --msg-bg: #555;
+    --msg-color: #e0e0e0;
+    --button-bg: #555;
+    --button-color: #e0e0e0; /* Keep this as it was in original CSS */
+    --button-border: #777;
+    --page-bg-image: linear-gradient(to bottom, #001f3f 0%, #0a3d62 40%, #3a2e21 100%); /* Dark tropical gradient: night sky, deep ocean, wet sand */
+    --page-bg-color-fallback: #001f3f; /* Main color from gradient as a solid fallback */
+}
+
+/* Apply base theme colors to html/body */
+html, body {
+    background: var(--page-bg-image) var(--page-bg-color-fallback); /* Apply thematic gradient and fallback color */
+    background-size: cover; /* Cover the entire viewport */
+    background-attachment: fixed; /* Keep background fixed while scrolling */
+    background-position: center; /* Center the background image */
+    background-repeat: no-repeat; /* Do not repeat the background image */
+    color: var(--text-color);
+}
+
 .heading{
-    background-color: darkmagenta;
-    color: aliceblue;
+    background-color: var(--heading-bg);
+    color: var(--heading-color);
     text-align: center;
-    border: 3px solid black;
-    text-shadow: 1cm;
+    border: 3px solid var(--border-color);
+    /* text-shadow: 1cm;  Invalid property value, removed */
 }
 .choice{
     height: 165px;
@@ -19,7 +61,7 @@
     zoom: 120%;
 }
 img{
-    height: 150px;
+    height: 150px; /* This was already there */
     width: 150px;
     object-fit: cover;
     border-radius: 50%;
@@ -49,10 +91,52 @@ img{
 }
 
 #msg {
-  background-color: #081b31;
-  color: #fff;
+  background-color: var(--msg-bg);
+  color: var(--msg-color);
   font-size: 2rem;
   display: inline;
   padding: 1rem;
   border-radius: 1rem;
+}
+
+/* Theme Toggle Button Styles */
+.theme-toggle {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--button-bg);
+    color: var(--button-color);
+    border: 1px solid var(--button-border);
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    z-index: 1000;
+}
+
+/* Tap Counter Button Styles */
+.tap-counter-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+#tap-counter-btn {
+    background-color: var(--button-bg);
+    color: var(--button-color);
+    border: 1px solid var(--button-border);
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Style for the theme toggle icon */
+#theme-icon {
+    font-size: 1.5rem; /* Make the icon a bit larger than default button text */
+    vertical-align: middle; /* Align vertically in case there's other text (though none expected) */
 }
