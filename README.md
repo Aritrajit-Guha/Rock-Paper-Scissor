@@ -59,8 +59,7 @@ Add a countdown before each round
 
 🙋‍♂️ Author
 
-Sweety Paulu
-
+Aritrajit Guha
 
 🙏 Thank You
 
