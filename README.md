@@ -29,6 +29,7 @@ Users can play against the computer with live score tracking, dynamic result mes
 
 📂 Project Structure
 --------------------
+```
 rock-paper-scissors/
 
 ├── index.html # Main webpage
@@ -46,7 +47,7 @@ rock-paper-scissors/
 ├── win.gif # Background animation for win
 
 └── README.md # This file
-
+```
 
 ✅ Future Improvements
 Add sound effects on move selection
